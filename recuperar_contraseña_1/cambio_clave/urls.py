@@ -2,5 +2,5 @@ from django.urls import path
 from . import views
 
 urlpatterns = [
-    path('', views.solicitar_correo, name='solicitar_correo'),
+    path('', views.recuperar_contraseña, name='recuperar_contraseña'),
 ]

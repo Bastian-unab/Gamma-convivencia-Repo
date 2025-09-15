@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Recuperar Contraseña</title>
+</head>
+<body>
+    {% if paso == 'correo' %}
+        <h2>Recuperar Contraseña</h2>
+        <form method="post">
+            {% csrf_token %}
+            <input type="email" name="email" placeholder="usuario@uandresbello.edu" required>
+            <button type="submit">Enviar correo</button>
+        </form>
+
+    {% elif paso == 'codigo' %}
+        <h2>Validar Código</h2>
+        <form method="post">
+            {% csrf_token %}
+            <input type="text" name="codigo" placeholder="Código recibido" required>
+            <button type="submit">Validar código</button>
+        </form>
+
+    {% elif paso == 'nueva_contraseña' %}
+        <h2>Establecer nueva contraseña, es posible que el correo llegue al apartado de correo no deseado</h2>
+        <form method="post" oninput="validar()">
+            {% csrf_token %}
+            <input type="password" id="password1" name="password1" placeholder="Nueva contraseña" required>
+            <p id="msg1" style="color:red; font-size:14px;"></p>
+
+            <input type="password" id="password2" name="password2" placeholder="Confirmar contraseña" required>
+            <p id="msg2" style="color:red; font-size:14px;"></p>
+
+            <button type="submit">Actualizar contraseña</button>
+        </form>
+
+        <script>
+        function validar() {
+            const p1 = document.getElementById('password1').value;
+            const p2 = document.getElementById('password2').value;
+
+            document.getElementById('msg1').textContent = p1.length < 6 ? 'Debe tener al menos 6 caracteres.' : '';
+            document.getElementById('msg2').textContent = (p1 !== p2 && p2.length > 0) ? 'Las contraseñas no coinciden.' : '';
+        }
+        </script>
+
+    {% endif %}
+
+    {% for message in messages %}
+        <p>{{ message }}</p>
+    {% endfor %}
+</body>
+</html>
